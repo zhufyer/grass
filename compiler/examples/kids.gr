@@ -1,0 +1,34 @@
+// The child-friendly rules (1-8) from the spec, compiled by grass0.
+struct Cat {
+    name: str
+    lives: int = 9
+}
+
+impl Cat {
+    fn meow(self) { print('{self.name}: Meow!') }
+    fn lose_life(mut self) { self.lives -= 1 }
+}
+
+fn double(n: int) -> int {
+    n * 2
+}
+
+fn main() {
+    console.write = 'Hi!'
+    name = 'Sara'
+    score = 0
+    score += 60
+    if (score > 50) {
+        console.write = 'You win, {name}!'
+    } else {
+        console.write = 'Try again'
+    }
+    for (i in 1..4) {
+        console.write = 'Jump {i}'
+    }
+    console.write = 'double(21) = {double(21)}'
+    cat = Cat { name: 'Pishi' }
+    cat.meow()
+    cat.lose_life()
+    console.write = 'lives left: {cat.lives}'
+}

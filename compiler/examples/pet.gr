@@ -1,0 +1,41 @@
+// My little pet game
+
+struct Pet {
+    name: str
+    food: int = 5
+    happy: int = 5
+}
+
+impl Pet {
+    fn eat(mut self) {
+        self.food += 2
+        console.write = '{self.name} ate an apple. Yum!'
+    }
+
+    fn play(mut self) {
+        self.happy += 3
+        self.food -= 1
+        console.write = '{self.name} played with the ball!'
+    }
+
+    fn feeling(self) -> str {
+        if (self.happy > 8) {
+            'very happy'
+        } else {
+            'okay'
+        }
+    }
+}
+
+fn main() {
+    cat = Pet { name: 'Pishi' }
+
+    for (day in 1..4) {
+        console.write = '--- Day {day} ---'
+        cat.eat()
+        cat.play()
+    }
+
+    console.write = '{cat.name} is {cat.feeling()}!'
+    console.write = 'food: {cat.food}, happy: {cat.happy}'
+}

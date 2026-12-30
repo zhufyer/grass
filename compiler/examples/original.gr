@@ -1,0 +1,32 @@
+// The user's original syntax, exactly as written (Dec 30 2026).
+// uuid() is a small helper here: it finds a user by name.
+struct User {
+    name: str
+    permission: int
+}
+
+fn uuid(name: str) -> User? {
+    if (name == 'Ali') { return User { name: 'Ali', permission: 1 } }
+    none
+}
+
+// variables
+username = 'Ali'
+permission = 1
+
+// user identification
+uuid (username) {
+
+    console.enter {
+
+        if (input == 'movx') {
+
+            if (c.permission == 1) {
+                console.write.server = 'MOVX access granted'
+
+            } else {
+                console.write.server = 'MOVX ' + username + ' Sorry you not access'
+            }
+        }
+    }
+}

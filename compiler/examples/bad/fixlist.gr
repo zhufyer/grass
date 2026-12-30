@@ -1,0 +1,3 @@
+fix nums = [1, 2]
+nums.push(3)
+print(nums.len())

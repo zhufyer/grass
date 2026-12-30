@@ -1,0 +1,4 @@
+struct P { hp: i64 }
+fn main() {
+    p = P {}
+}

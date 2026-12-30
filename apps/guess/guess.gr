@@ -1,0 +1,76 @@
+// Guess the Number - version 1, written in Grass 0.1
+// Asks your name, saves players to a file, then you guess a number.
+
+fix SAVE = 'grass_players.txt'
+fix LOW = 1
+fix HIGH = 100
+
+// true if the text is a whole number like 42
+fn is_number(t: str) -> bool {
+    if (t.len() == 0 || t.len() > 9) { return false }
+    i = 0
+    while (i < t.len()) {
+        b = t.byte(i)
+        if (b < 48 || b > 57) { return false }
+        i++
+    }
+    true
+}
+
+console.write = '=============================='
+console.write = '   GUESS THE NUMBER  (Grass)'
+console.write = '=============================='
+
+// show who played before
+if (file_exists(SAVE)) {
+    console.write = 'Players so far:'
+    console.write = read_file(SAVE)
+}
+
+// ask the name
+console.write = 'What is your name?'
+name = console.read()
+if (name.len() == 0) { name = 'Player' }
+console.write = 'Hello {name}! Nice to meet you.'
+
+playing = true
+while (playing) {
+    secret = random(LOW, HIGH)
+    tries = 0
+    console.write = ''
+    console.write = 'I picked a number from {LOW} to {HIGH}. Guess it!'
+
+    found = false
+    while (!found) {
+        console.write = 'Your guess:'
+        text = console.read()
+        if (!is_number(text)) {
+            console.write = 'Please type a whole number.'
+            continue
+        }
+        guess = int(text)
+        tries++
+        if (guess < secret) {
+            console.write = 'Too small! Go higher.'
+        } else if (guess > secret) {
+            console.write = 'Too big! Go lower.'
+        } else {
+            found = true
+        }
+    }
+
+    console.write = 'YES! It was {secret}. You found it in {tries} tries, {name}!'
+    if (tries <= 5) { console.write = 'Amazing!' } else if (tries <= 8) { console.write = 'Well done!' } else { console.write = 'Good job, keep practicing!' }
+
+    // save the result
+    append_file(SAVE, '{name} - {tries} tries\n')
+    console.write = '(saved to {SAVE})'
+
+    console.write = 'Play again? (y/n)'
+    again = console.read()
+    playing = again == 'y' || again == 'Y'
+}
+
+console.write = 'Bye {name}! See you soon.'
+console.write = 'Press Enter to close.'
+console.read()

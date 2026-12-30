@@ -1,0 +1,22 @@
+// The user's own example, in Grass syntax draft 2.
+// Code outside functions runs from top to bottom.
+username = 'Ali'
+permission = 1
+
+console.write = 'Type a command (movx to test, quit to stop):'
+
+console.enter {
+    if (input == 'quit') {
+        break
+    }
+    if (input == 'movx') {
+        if (permission == 1) {
+            console.write = 'MOVX access granted'
+        } else {
+            console.write = 'MOVX {username}: sorry, no access'
+        }
+    } else {
+        console.write = 'unknown command: ' + input
+    }
+}
+console.write = 'bye, {username}!'

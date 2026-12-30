@@ -1,0 +1,56 @@
+// First real Grass program, compiled by grass0.
+struct Vec2 {
+    x: f64 = 0.0
+    y: f64 = 0.0
+}
+
+struct Player {
+    name: str
+    hp:   i64 = 100
+    pos:  Vec2
+}
+
+impl Player {
+    fn hit(mut self, dmg: i64) {
+        self.hp = self.hp - dmg
+        if (self.hp < 0) {
+            self.hp = 0
+        }
+    }
+    fn alive(self) -> bool { self.hp > 0 }
+    fn move_by(mut self, dx: f64, dy: f64) {
+        self.pos.x += dx
+        self.pos.y += dy
+    }
+}
+
+fn max(a: i64, b: i64) -> i64 {
+    if (a > b) { a } else { b }
+}
+
+fn fib(n: i64) -> i64 {
+    if (n < 2) { return n }
+    fib(n - 1) + fib(n - 2)
+}
+
+fn main() {
+    console.write = 'Hello, Grass!'
+    console.write = 'سلام از Grass 🌱'
+    p = Player { name: 'Zhupan', pos: Vec2 { x: 1.5 } }
+    p.move_by(2.0, 3.0)
+    p.hit(30)
+    console.write = '{p.name}: hp={p.hp} pos=({p.pos.x}, {p.pos.y}) alive={p.alive()}'
+    total = 0
+    for (i in 0..10) {
+        if (i % 2 == 0) { continue }
+        total += i
+    }
+    console.write = 'sum of odd numbers below 10 = {total}'
+    console.write = 'fib(30) = {fib(30)}, max = {max(7, 42)}'
+    n = 0
+    while (true) {
+        n += 1
+        if (n == 5) { break }
+    }
+    console.write = 'loop stopped at {n}, 100% safe'
+}

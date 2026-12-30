@@ -1,0 +1,4 @@
+fn main() {
+    fix x = 5
+    x = 6
+}

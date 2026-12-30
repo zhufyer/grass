@@ -1,0 +1,48 @@
+// The MOVX plugin: who sent the message, and may they use MOVX?
+enum Level { Guest, Member, Admin }
+
+struct User {
+    name: str
+    uuid: str
+    level: Level = Level.Guest
+}
+
+// pretend server: finds a user by name, or nobody (none)
+fn find_user(name: str) -> User? {
+    match name {
+        'ali' => User { name: 'Ali', uuid: '7f3a-01', level: Level.Admin }
+        'sara' => User { name: 'Sara', uuid: '9c2b-02', level: Level.Member }
+        _ => none
+    }
+}
+
+console.log('plugin ready. type:  <name> <command>   (quit to stop)')
+
+on console.enter (msg) {
+    if (msg.text == 'quit') { break }
+
+    // split "ali movx" into name + command
+    space = 0
+    while (space < msg.text.len() && msg.text.byte(space) != 32) { space++ }
+    if (space == msg.text.len()) {
+        msg.reply('please write: <name> <command>')
+        continue
+    }
+    name = msg.text.slice(0, space)
+    command = msg.text.slice(space + 1, msg.text.len())
+
+    user = find_user(name) else {
+        msg.reply('Who are you, {name}? Please log in first.')
+        continue
+    }
+
+    if (command == 'movx') {
+        if (user.level == Level.Admin) {
+            msg.reply('MOVX access granted for {user.name} ({user.uuid})')
+        } else {
+            msg.reply('Sorry {user.name}, MOVX needs Admin (you are {user.level})')
+        }
+    } else {
+        msg.reply('{user.name}: unknown command {command}')
+    }
+}

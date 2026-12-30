@@ -1,0 +1,6 @@
+target/
+*.exe
+*.pdb
+*.c
+!compiler/**/*.rs
+grass_players.txt

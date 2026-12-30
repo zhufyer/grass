@@ -1,0 +1,54 @@
+// enums, match, lists (Vec), for-each, text tools, files
+enum Weather { Sunny, Rainy, Snowy }
+
+struct Kid {
+    name: str
+    age: int
+}
+
+fn advice(w: Weather) -> str {
+    match w {
+        Sunny => 'take a hat'
+        Rainy => 'take an umbrella'
+        Snowy => 'build a snowman!'
+    }
+}
+
+fn sum(nums: Vec[int]) -> int {
+    total = 0
+    for (n in nums) {
+        total += n
+    }
+    total
+}
+
+today = Weather.Rainy
+console.write = 'Today is {today}: {advice(today)}'
+
+scores = [10, 20, 30]
+scores.push(40)
+scores[0] = 15
+console.write = 'scores: {scores.len()} numbers, sum = {sum(scores)}'
+
+kids: Vec[Kid] = []
+kids.push(Kid { name: 'Sara', age: 8 })
+kids.push(Kid { name: 'Reza', age: 10 })
+for (k in kids) {
+    console.write = '{k.name} is {k.age}'
+}
+
+word = 'grass'
+first = char(word.byte(0))
+console.write = '{word} has {word.len()} letters, starts with {first}, middle: {word.slice(1, 4)}'
+console.write = 'has "ass"? {word.has("ass")}'
+
+fix FILE = '/tmp/grass_note.txt'
+write_file(FILE, 'Grass can write files. ')
+note = read_file(FILE) + 'And read them!'
+console.write = note
+
+age = int('12') + 1
+match age {
+    13 => print('a teenager now')
+    _ => print('age {age}')
+}

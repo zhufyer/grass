@@ -1,0 +1,3 @@
+struct P { hp: i64 }
+impl P { fn hit(self) { self.hp = 0 } }
+fn main() {}

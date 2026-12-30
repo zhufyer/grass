@@ -1,0 +1,6 @@
+enum Light { Red, Yellow, Green }
+l = Light.Red
+match l {
+    Red => print('stop')
+    Green => print('go')
+}

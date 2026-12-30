@@ -1,0 +1,2 @@
+fn find(n: str) -> int? { none }
+y = find('a') + 1

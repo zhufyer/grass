@@ -1,0 +1,5 @@
+fn find(n: str) -> str? { none }
+x = find('a') else {
+    print('not found')
+}
+print(x)
